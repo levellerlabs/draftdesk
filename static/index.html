@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DraftDesk - STL 2026 draft advisor &amp; scouting</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>DraftDesk</h1>
+  <p class="sub">Draft advisor and team scouting for competitive LoL, built on the
+  Cloud9 x JetBrains STL 2026 GRID corpus. Everything runs locally.</p>
+</header>
+<nav>
+  <button id="tab-advisor" class="tab active">Draft advisor</button>
+  <button id="tab-slots" class="tab">Pick order</button>
+  <button id="tab-scout" class="tab">Scouting</button>
+</nav>
+
+<main>
+<section id="panel-advisor" class="panel active">
+  <div class="controls">
+    <label>Patch (major)
+      <select id="adv-patch"></select>
+    </label>
+    <label>Side
+      <select id="adv-side">
+        <option value="blue">Blue</option>
+        <option value="red">Red</option>
+      </select>
+    </label>
+    <label>Min games
+      <input id="adv-min" type="number" min="1" max="200" value="20">
+    </label>
+    <label>Top
+      <input id="adv-top" type="number" min="3" max="30" value="10">
+    </label>
+  </div>
+  <div class="controls tags">
+    <label>Your picks <input id="adv-own" list="champ-list" placeholder="e.g. K'Sante, Sejuani"></label>
+    <label>Enemy picks <input id="adv-enemy" list="champ-list" placeholder="e.g. Varus"></label>
+    <label>Banned / Fearless-unavailable <input id="adv-banned" list="champ-list" placeholder="e.g. Yone"></label>
+  </div>
+  <div class="row">
+    <button id="adv-go">Recommend</button>
+    <span id="adv-note" class="note"></span>
+  </div>
+  <div id="adv-results"></div>
+</section>
+
+<section id="panel-slots" class="panel">
+  <h2>Pick-slot winrates</h2>
+  <p class="note">Winrate of the team making the pick at each draft slot (1-10),
+  overall and by side. Feed-native table; finished games with a known winner only.</p>
+  <div id="slots-results"></div>
+  <div id="fearless-card"></div>
+</section>
+
+<section id="panel-scout" class="panel">
+  <h2>First-objective tendencies</h2>
+  <div id="obj-results"></div>
+  <h2>Team scouting</h2>
+  <div class="controls">
+    <label>Team
+      <select id="scout-team"></select>
+    </label>
+    <label>Patch (major, optional)
+      <select id="scout-patch"><option value="">All</option></select>
+    </label>
+    <button id="scout-go">Report</button>
+  </div>
+  <div id="scout-results"></div>
+</section>
+</main>
+
+<footer>
+  <p class="note">Data: STL hackathon GRID corpus (hackathon-only license, local clone).
+  Derived tables are rebuilt with <code>python build_tables.py</code>; validate with
+  <code>python selftest.py</code>.</p>
+</footer>
+
+<datalist id="champ-list"></datalist>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# STL GRID data repository + anything derived from it must NEVER be committed.
+# Keep the data clone outside this project and point STL_DATA_DIR at it.
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl
+*.parquet
+*.sqlite
+*.duckdb
+
+# Build output derived from the licensed corpus
+derived/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/

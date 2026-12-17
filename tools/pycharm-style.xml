@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<code_scheme name="DraftDeskStyle" version="173">
+  <option name="RIGHT_MARGIN" value="100" />
+  <codeStyleSettings language="Python">
+    <option name="USE_TAB_CHARACTER" value="false" />
+    <option name="TAB_SIZE" value="4" />
+    <option name="INDENT_SIZE" value="4" />
+    <option name="CONTINUATION_INDENT_SIZE" value="4" />
+    <option name="KEEP_BLANK_LINES_IN_CODE" value="1" />
+  </codeStyleSettings>
+  <indentOptions>
+    <option name="INDENT_SIZE" value="4" />
+    <option name="CONTINUATION_INDENT_SIZE" value="4" />
+    <option name="USE_TAB_CHARACTER" value="false" />
+  </indentOptions>
+</code_scheme>
